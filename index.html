@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mountain Gallery - Peta &amp; Eksplorasi Gunung Indonesia</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/map.css" />
+</head>
+
+<body>
+  <div class="page-container">
+    <!-- Topbar Navigation -->
+    <header class="topbar">
+      <a class="brand-wrapper" href="index.html">
+        <div class="brand-logo">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Mountain Icon" role="img">
+            <defs>
+              <linearGradient id="igLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#833AB4"/>
+                <stop offset="35%" stop-color="#C13584"/>
+                <stop offset="70%" stop-color="#F56040"/>
+                <stop offset="100%" stop-color="#FCAF45"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="52" height="52" rx="16" fill="#ffffff"/>
+            <path d="M14 44L28 22L36 34L43 27L51 44" fill="none" stroke="url(#igLogoGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 44H51" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="46" cy="18" r="4" fill="#FCAF45"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h1>Mountain Gallery</h1>
+          <p>Eksplorasi Puncak &amp; Jalur Pendakian Indonesia</p>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <!-- Hamburger Menu Button -->
+        <button type="button" class="menu-trigger-btn" onclick="toggleMenu(event)" aria-label="Buka Menu">
+          <span class="svg-icon"><svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span>
+        </button>
+      </div>
+
+      <!-- Drawer Dropdown Menu -->
+      <div class="site-dropdown" id="siteDropdown">
+        <div class="dropdown-header">
+          <div>
+            <strong>Navigasi Menu</strong>
+            <small>Mountain Gallery System</small>
+          </div>
+          <button type="button" class="dropdown-close-btn" onclick="toggleMenu(event)" aria-label="Tutup Menu">
+            <span class="svg-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+          </button>
+        </div>
+
+        <!-- Menu 1: Beranda Peta -->
+        <a class="dropdown-item" href="index.html">
+          <span class="menu-icon-box">
+            <span class="svg-icon"><svg viewBox="0 0 24 24"><path d="M3 11L12 4L21 11M5 10V20H10V14H14V20H19V10"/></svg></span>
+          </span>
+          <div>
+            <strong>Beranda Peta</strong>
+            <small>Kembali ke peta interaktif</small>
+          </div>
+        </a>
+
+        <!-- Menu 2: Pilih Destinasi Gunung -->
+        <button type="button" class="dropdown-item" onclick="toggleMountainList(event)">
+          <span class="menu-icon-box">
+            <span class="svg-icon"><svg viewBox="0 0 24 24"><path d="M3 19L9 8L14 15L17 11L21 19H3Z"/><path d="M9 8L11 11H7.5L9 8Z"/></svg></span>
+          </span>
+          <div>
+            <strong>Pilih Destinasi Gunung</strong>
+            <small id="dropdownMountainCountSubtitle">Destinasi Gunung Terdaftar</small>
+          </div>
+        </button>
+
+        <!-- Dropdown Accordion List -->
+        <div class="dropdown-mountain-list" id="dropdownMountainList"></div>
+
+        <!-- Menu 3: Tentang Website -->
+        <button type="button" class="dropdown-item" onclick="openAboutModal(event)">
+          <span class="menu-icon-box">
+            <span class="svg-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+          </span>
+          <div>
+            <strong>Tentang Website</strong>
+            <small>Informasi &amp; Arsitektur Project</small>
+          </div>
+        </button>
+
+        <!-- Menu 4: Login Admin -->
+        <a class="dropdown-item" href="admin/index.html">
+          <span class="menu-icon-box" style="background: linear-gradient(135deg, #833ab4, #e1306c); color:#ffffff;">
+            <span class="svg-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          </span>
+          <div>
+            <strong style="color: #c13584;">Login Admin</strong>
+            <small>Kelola data gunung &amp; galeri cloud</small>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Map Section -->
+    <main class="map-section">
+      <!-- Controls Bar (Filters & Basemap) -->
+      <div class="map-controls-bar">
+        <!-- Filter Chips: Semua Gunung, Jawa Barat, Jawa Tengah -->
+        <div class="filter-chips">
+          <button type="button" class="filter-chip active" data-filter="all">
+            <span class="svg-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></span>
+            Semua Gunung
+          </button>
+          <button type="button" class="filter-chip" data-filter="jabar">
+            <span class="svg-icon"><svg viewBox="0 0 24 24"><path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 5.02944 7.02944 1 12 1C16.9706 1 21 5.02944 21 10Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            Jawa Barat
+          </button>
+          <button type="button" class="filter-chip" data-filter="jateng">
+            <span class="svg-icon"><svg viewBox="0 0 24 24"><path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 5.02944 7.02944 1 12 1C16.9706 1 21 5.02944 21 10Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            Jawa Tengah
+          </button>
+        </div>
+
+        <!-- Layer Switcher: Peta, Topografi, Satelit -->
+        <div class="layer-switcher">
+          <button type="button" class="layer-btn active" data-layer="street" onclick="setBasemap('street')">
+            <span class="svg-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span>
+            Peta
+          </button>
+          <button type="button" class="layer-btn" data-layer="topo" onclick="setBasemap('topo')">
+            <span class="svg-icon"><svg viewBox="0 0 24 24"><path d="M3 19L9 8L14 15L17 11L21 19H3Z"/></svg></span>
+            Topografi
+          </button>
+          <button type="button" class="layer-btn" data-layer="satellite" onclick="setBasemap('satellite')">
+            <span class="svg-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+            Satelit
+          </button>
+        </div>
+      </div>
+
+      <!-- Map Wrapper -->
+      <div class="map-wrapper">
+        <div id="map"></div>
+      </div>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+      <div>© 2026 <strong>Mountain Gallery</strong> · Didesain untuk pecinta alam &amp; petualang.</div>
+      <div>Pilih pin pada peta atau gunakan menu di pojok kanan atas untuk membuka galeri.</div>
+    </footer>
+  </div>
+
+  <!-- Modal Dialog (About) -->
+  <div class="app-modal" id="aboutModal">
+    <div class="app-modal-card">
+      <button type="button" class="modal-close-btn" onclick="closeAboutModal()" aria-label="Tutup">
+        <span class="svg-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+      </button>
+
+      <div class="modal-hero-icon">
+        <span class="svg-icon"><svg viewBox="0 0 24 24"><path d="M3 19L9 8L14 15L17 11L21 19H3Z"/><path d="M9 8L11 11H7.5L9 8Z"/><path d="M17 11L18.5 14H15.5L17 11Z"/></svg></span>
+      </div>
+
+      <h2>Mountain Gallery</h2>
+      <p>
+        <strong>Mountain Gallery</strong> adalah platform galeri interaktif berbasis peta digital yang mendokumentasikan keindahan alam, jalur pendakian, dan arsip momen berharga di berbagai puncak gunung di Indonesia.
+      </p>
+      <p>
+        Setiap destinasi dilengkapi foto beresolusi tinggi, cuplikan video dokumentasi, informasi ketinggian mdpl, estimasi waktu tempuh, dan tingkat kesulitan medan pendakian.
+      </p>
+
+      <button type="button" class="modal-action-btn" onclick="closeAboutModal()">
+        Mulai Menjelajah
+      </button>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Supabase Cloud Engine & Fallback Logic -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/cloud-db.js"></script>
+  <script src="assets/js/map.js"></script>
+</body>
+</html>
