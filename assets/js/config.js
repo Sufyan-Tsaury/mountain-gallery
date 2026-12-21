@@ -1,13 +1,13 @@
 /**
- * MOUNTAIN GALLERY - CLOUD CONFIGURATION
- * Konfigurasi API Supabase Database, Cloudflare R2 Storage, dan Admin
+- MOUNTAIN GALLERY - CLOUD CONFIGURATION
+- Konfigurasi API Supabase Database, Cloudflare R2 Storage, dan Admin
  */
 
 const CLOUD_CONFIG = {
   // Masukkan Supabase Project URL & Anon Key Anda di sini
   // (Bisa juga diisi langsung melalui menu Pengaturan di Dashboard Admin)
-  SUPABASE_URL: "https://xjpkfdalokarxmbousvj.supabase.co",
-  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhqcGtmZGFsb2thcnhtYm91c3ZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5OTM3MjksImV4cCI6MjEwMzU2OTcyOX0.ukLS09nUcqYzn9soXrNwngYRfK7hFPnzlH0wkOR69l8",
+  SUPABASE_URL: "https://jrvbhcbivqymlmcthara.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpydmJoY2JpdnF5bWxtY3RoYXJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4MjM0MzYsImV4cCI6MjExMzM5OTQzNn0.auQ8xpPYk9By_537f9zuQJB2XhZCieeddKzkwf4JpTE",
 
   // URL Publik Bucket Cloudflare R2 / Supabase Storage
   STORAGE_BUCKET: "mountain-photos",
